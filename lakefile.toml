@@ -1,0 +1,64 @@
+name = "RegularSpiders"
+version = "1.0.0"
+defaultTargets = ["Challenge", "Solution"]
+
+[[lean_lib]]
+name = "AlphaAdapter"
+roots = ["AlphaAdapter"]
+
+[[lean_lib]]
+name = "AlphaPath"
+roots = ["AlphaPath"]
+
+[[lean_lib]]
+name = "CanonicalSpider"
+roots = ["CanonicalSpider"]
+
+[[lean_lib]]
+name = "CentralCheck"
+roots = ["CentralCheck"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Exception"
+roots = ["Exception"]
+
+[[lean_lib]]
+name = "FinalSpider"
+roots = ["FinalSpider"]
+
+[[lean_lib]]
+name = "HubLabel"
+roots = ["HubLabel"]
+
+[[lean_lib]]
+name = "Monopoli"
+roots = ["Monopoli"]
+
+[[lean_lib]]
+name = "PairedLegAssembly"
+roots = ["PairedLegAssembly"]
+
+[[lean_lib]]
+name = "SeedSpider"
+roots = ["SeedSpider"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+
+[[lean_lib]]
+name = "SpiderConclusion"
+roots = ["SpiderConclusion"]
+
+[[lean_lib]]
+name = "SpiderConditional"
+roots = ["SpiderConditional"]
+
+[[lean_lib]]
+name = "SpliceCheck"
+roots = ["SpliceCheck"]
+

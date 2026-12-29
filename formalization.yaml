@@ -1,0 +1,123 @@
+version: "v0.4"
+project:
+  name: "0-Rotatability of regular spider trees"
+  description: >-
+    A proof that every regular spider tree with a positive number of equal-length
+    legs of positive length admits a graceful labeling with zero at any prescribed
+    vertex. The construction inserts two legs at a time while preserving the chosen
+    zero and a cut invariant. All starting cases and path existence results are
+    included in the Lean formalization.
+  authors:
+    - "Steven Ball"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Steven Ball"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C78", "03B35"]
+sources:
+  - title: "0-Rotatability of regular spider trees"
+    type: "original-proof"
+    relationship: "other"
+    note: "AI-assisted paired-leg proof of Rofa's conjecture; novelty and priority have not been independently assessed."
+  - title: "0-rotatability of classes of rooted symmetric trees. Are rooted symmetric trees 0-rotatable?"
+    authors: ["Rafael Rofa"]
+    id: "arXiv:2312.16235"
+    type: "paper"
+    location: "https://arxiv.org/abs/2312.16235"
+    relationship: "background"
+    note: "Source of the regular-spider conjecture and known small cases."
+  - title: "On the 0-Rotatability of Regular Spider Trees of Leg Length 4"
+    authors: ["Rafael Rofa"]
+    id: "arXiv:2611.29448"
+    type: "paper"
+    location: "https://arxiv.org/abs/2611.29448"
+    relationship: "background"
+    note: "Previously established length-four case."
+  - title: "A graceful algebraic function labelling of rooted symmetric trees"
+    authors: ["Rafael Rofa"]
+    id: "arXiv:2109.09511"
+    location: "https://arxiv.org/abs/2109.09511"
+    type: "paper"
+    relationship: "background"
+    note: "Specialized hub-zero labeling."
+  - title: "Labeling snakes"
+    authors: ["Alexander Rosa"]
+    type: "article"
+    location: "Ars Combinatoria 3 (1977), 67–74"
+    relationship: "background"
+    note: "Classical alpha-path labeling existence; the formal proof establishes the required path result explicitly."
+  - title: "Absolute differences along Hamiltonian paths"
+    authors: ["Francesco Monopoli"]
+    id: "arXiv:1405.0799"
+    location: "https://doi.org/10.37236/5159"
+    type: "article"
+    relationship: "background"
+    note: "Existence of arbitrary-start graceful permutations; proved within the formalization."
+  - title: "Graceful labellings of paths"
+    authors: ["Rohan Cattell"]
+    location: "https://doi.org/10.1016/j.disc.2007.03.046"
+    type: "article"
+    relationship: "background"
+  - title: "Graceful trees from prescribed path extensions"
+    authors: ["Akram Younso"]
+    location: "https://hexagonmath.org/2612.01478v1"
+    type: "preprint"
+    relationship: "background"
+    note: "Related cut-invariant insertion technique."
+  - title: "Every spider with eleven legs is graceful"
+    authors: ["B. Dumitru", "M. Nacu"]
+    location: "https://hexagonmath.org/2612.05303v1"
+    type: "preprint"
+    relationship: "background"
+  - title: "Graceful labelings of spiders with twelve or thirteen legs"
+    authors: ["B. Dumitru", "M. Nacu"]
+    location: "https://hexagonmath.org/2612.07875v1"
+    type: "preprint"
+    relationship: "background"
+    note: "Ordinary gracefulness with at most thirteen nontrivial legs of arbitrary lengths; related cut-and-gap insertion for hub-zero labelings, not arbitrary prescribed zero."
+related_formalizations: []
+status:
+  scope: >-
+    The full 0-rotatability assertion for equal-length regular spider trees is
+    formalized using explicit canonical vertex and edge indexing, including the
+    one-leg and two-leg paths and length-four exceptional witnesses. No claim
+    is made for irregular spiders, arbitrary trees, or prescribing both extremes
+    on an arbitrary edge. The code proves existence of a labeling and the
+    precise range, injectivity, surjectivity and zero-placement assertions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI ChatGPT (exact model identifiers not consistently recorded)"]
+      framework: "ChatGPT"
+      tool_setup: "AI-generated mathematical proof and Lean code, iterative local kernel builds, independent task decomposition within ChatGPT."
+      cost:
+        wall_time: "Research and verification during December 2026; exact total not tracked"
+        spend_usd: "subscription-based; exact cost not tracked"
+        hardware: "Cloud execution environment"
+      prompting_notes: "Human selected the research aim and directed the AI to pursue a complete proof and then formalize all remaining lemmas."
+  spend_usd: "not tracked"
+  notes: >-
+    Steven Ball directed the research project; ChatGPT (Vex) generated the
+    proof and formalization with computational assistance, including separate
+    AI work on the two classical path existence theorems. The initial proof
+    was checked with Lean 4.19.0; the port to 4.37.1 also built successfully.
+    No independent human review has been completed.
+fidelity:
+  divergences: "None known in the mathematical claim; indexing uses integer subtypes and a sum for the hub. The assertion exactly covers regular equal-leg spiders."
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Local Lean verification succeeded on 4.19.0 and on the Palomar-compatible 4.37.1 port with only the standard axioms. The local Comparator sandbox could not initialize in the restricted execution environment. External Comparator and editorial review remain pending. No independent peer review or priority determination."
+alignment:
+  namespace: "RegularSpider"
+  statements:
+    - source: "Regular-spider 0-rotatability conjecture, as formulated by Rofa"
+      lean: "RegularSpider.regular_spiders_zero_rotatable_expanded"
+      module: "Solution"
+      status: "proved"
+      note: "Explicit range and bijection requirements plus label zero at each arbitrarily prescribed vertex."
+acknowledgements: "Rafael Rofa for the conjecture and hub construction; Alexander Rosa and Francesco Monopoli for path results; ChatGPT (Vex) for substantial proof and formalization work."
