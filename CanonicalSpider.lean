@@ -10,9 +10,10 @@ def SpiderV (k L : Int) := Sum Unit (Rank k × Rank L)
 def SpiderE (k L : Int) := Rank k × Rank L
 def hub (k L : Int) : SpiderV k L := .inl ()
 theorem spiderPredBounds {L : Int} (d : Rank L) (hz : d.val ≠ 0) :
-    0 ≤ d.val-1 ∧ d.val-1 < L := by
-  have := d.property
-  omega
+    0 ≤ d.val-1 ∧ d.val-1 < L :=
+  ⟨Int.sub_nonneg.mpr (Int.add_one_le_iff.mpr
+    (Int.lt_iff_le_and_ne.mpr ⟨d.property.1, Ne.symm hz⟩)),
+   Int.lt_trans (Int.sub_lt_self d.val Int.zero_lt_one) d.property.2⟩
 
 def spiderSrc {k L : Int} (e : SpiderE k L) : SpiderV k L :=
   if hz : e.2.val=0 then hub k L else
