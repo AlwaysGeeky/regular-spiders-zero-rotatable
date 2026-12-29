@@ -9,9 +9,14 @@ namespace RegularSpider
 def SpiderV (k L : Int) := Sum Unit (Rank k × Rank L)
 def SpiderE (k L : Int) := Rank k × Rank L
 def hub (k L : Int) : SpiderV k L := .inl ()
+theorem spiderPredBounds {L : Int} (d : Rank L) (hz : d.val ≠ 0) :
+    0 ≤ d.val-1 ∧ d.val-1 < L := by
+  have := d.property
+  omega
+
 def spiderSrc {k L : Int} (e : SpiderE k L) : SpiderV k L :=
   if hz : e.2.val=0 then hub k L else
-    .inr (e.1,⟨e.2.val-1,by have := e.2.property; omega,by have := e.2.property; omega⟩)
+    .inr (e.1,⟨e.2.val-1,(spiderPredBounds e.2 hz).1,(spiderPredBounds e.2 hz).2⟩)
 def spiderDst {k L : Int} (e : SpiderE k L) : SpiderV k L := .inr e
 def spiderGraph {k L : Int} (f : SpiderV k L → Int) : LabeledGraph (SpiderV k L) (SpiderE k L) :=
   ⟨spiderSrc,spiderDst,f⟩

@@ -30,10 +30,16 @@ def SpiderV (k L : Int) := Sum Unit (Rank k × Rank L)
 def SpiderE (k L : Int) := Rank k × Rank L
 /-- The common hub. -/
 def hub (k L : Int) : SpiderV k L := .inl ()
+/-- A nonzero depth rank has a preceding depth rank. -/
+theorem spiderPredBounds {L : Int} (d : Rank L) (hz : d.val ≠ 0) :
+    0 ≤ d.val-1 ∧ d.val-1 < L := by
+  have := d.property
+  omega
+
 /-- The endpoint closer to the hub: the hub at depth rank zero, otherwise the predecessor. -/
 def spiderSrc {k L : Int} (e : SpiderE k L) : SpiderV k L :=
   if hz : e.2.val=0 then hub k L else
-    .inr (e.1,⟨e.2.val-1,by have := e.2.property; omega,by have := e.2.property; omega⟩)
+    .inr (e.1,⟨e.2.val-1,(spiderPredBounds e.2 hz).1,(spiderPredBounds e.2 hz).2⟩)
 /-- The non-hub endpoint of the edge. -/
 def spiderDst {k L : Int} (e : SpiderE k L) : SpiderV k L := .inr e
 
